@@ -35,11 +35,12 @@ void loop() {
 // Light Detection – Student 1
 bool isRoomDark() {
   int lightLevel = analogRead(lightSensorPin);
+ 
   Serial.print("Light Level: ");
   Serial.println(lightLevel);
 
   // TODO: Fix this logic so it returns true when it's dark
-  return false; // <-- incorrect for now
+  return lightLevel < darkThreshold // <-- incorrect for now
 }
 
 // ===============================
@@ -53,10 +54,12 @@ bool isButtonActivated() {
   // Button is normally HIGH
   if (state == HIGH) {
     // Button not pressed
-    return true;
+    return false;
+    Serial.print("OFF");
   } else {
     // Button pressed
-    return false;
+    return true;
+    Serial.print("ON");
   }
 
   // HINT: Serial.print should say "ON" or "OFF" too
