@@ -37,10 +37,21 @@ bool isRoomDark() {
   int lightLevel = analogRead(lightSensorPin);
   Serial.print("Light Level: ");
   Serial.println(lightLevel);
-
+ 
+ //retuns false if room too bright
+  // if (lightLevel < 500){
+  //   Serial.println("Room bright ");
+  //   return true;
+  // }
+  // else {
+  //   Serial.println("Room dark ");
+  //   return true;
+  // }
+ return lightLevel < darkThreshold;
   // TODO: Fix this logic so it returns true when it's dark
-  return false; // <-- incorrect for now
+  //return false; // <-- incorrect for now
 }
+
 
 // ===============================
 // Manual Switch Control – Student 2
@@ -51,12 +62,19 @@ bool isButtonActivated() {
 
   // TODO: Fix this logic and print the correct status
   // Button is normally HIGH
-  if (state == HIGH) {
-    // Button not pressed
-    return true;
-  } else {
+  if (state == LOW) {
     // Button pressed
+    return true;
+    Serial.println("ON");
+  }
+  else if (state == HIGH){
+    // Button not pressed
     return false;
+    Serial.println("OFF");
+  }
+   else {
+    // Any other invalid state
+    Serial.print("INVALID STATE");
   }
 
   // HINT: Serial.print should say "ON" or "OFF" too
