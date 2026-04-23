@@ -38,8 +38,14 @@ bool isRoomDark() {
   Serial.print("Light Level: ");
   Serial.println(lightLevel);
 
-  // TODO: Fix this logic so it returns true when it's dark
-  return false; // <-- incorrect for now
+if (lightLevel < darkThreshold) {
+  Serial.println("Dark: YES");
+  return true;
+}
+else {
+  Serial.println("Dark: NO");
+  return false;
+}
 }
 
 // ===============================
